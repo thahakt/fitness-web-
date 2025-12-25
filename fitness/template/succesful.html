@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{%block title%}
+{% endblock %}
+
+{%block content%}
+
+
+<link rel="stylesheet" href="{% static 'css/succesful.css' %}">
+    <section class="success-section">
+        <div class="overlay"></div>
+        
+        <div class="content">
+            <div class="success-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" 
+                          stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            
+            <h1>Success!</h1>
+            <p class="success-message">Thank you for signing up for our free training. We've sent a confirmation email to your inbox.</p>
+            
+            <div class="next-steps">
+                <h3>What's Next?</h3>
+                <ul>
+                    <li>Check your email for confirmation</li>
+                    <li>Add us to your contacts to ensure delivery</li>
+                    <li>Look out for training schedule within 24 hours</li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/" class="btn btn-primary">Return to Homepage</a>
+            </div>
+            
+            <div class="contact-info">
+                <p>Need immediate assistance? <a href="mailto:support@company.com">Contact our support team</a></p>
+            </div>
+        </div>
+    </section>
+
+
+{% endblock %}

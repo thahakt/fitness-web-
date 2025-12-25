@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+
+
+  <title>{%block title%}{% endblock %}</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+
+
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg custom-nav">
+    <div class="container">
+
+
+      <a class="navbar-brand d-flex align-items-center" href="#">
+
+        <span class="brand-name">FITNESS</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav gap-4">
+          <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="offerDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Offer
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="offerDropdown">
+              <li><a class="dropdown-item" href="{% url 'personal_training' %}">Personal Training</a></li>
+              <li><a class="dropdown-item" href="{% url 'online_collaboration' %}">Online collaboration</a></li>
+              <li><a class="dropdown-item" href="{% url 'dietary_consultation' %}">Dietary consultation</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="{% url 'pricelist' %}">Price list</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About me</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="d-flex align-items-center ms-auto">
+        <a id="cartToggle" class="cart-link" href="javascript:void(0)" aria-label="Open cart">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="cart-badge" aria-hidden="true">0</span>
+        </a>
+      </div>
+<!-- 
+      <button class="login">LOGIN</button>
+      <button class="sign">SIGN UP</button> -->
+
+      <div class="login">
+        <a href="{% url 'login' %}" class="login">
+          <button>LOGIN</button>
+        </a>
+         <a href="{% url 'registaion' %}" class="registaion">
+          <button>SIGN UP</button>
+        </a>
+
+
+
+  </nav>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  {% block content %}
+
+  {% endblock %}
+
+  <!-- cart panel and script -->
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+  <aside id="cart-panel" class="cart-panel" aria-hidden="true" hidden>
+    <header class="cart-panel-header">
+      <h3>My Cart</h3>
+      <button id="cart-close" aria-label="Close cart">&times;</button>
+    </header>
+    <div id="cart-items" class="cart-panel-body">
+      <p class="empty">Your cart is empty</p>
+    </div>
+    <footer class="cart-panel-footer">
+      <div class="cart-total">Subtotal: <span id="cart-total-amount">$0.00</span></div>
+      <div><a href="{% url 'mycart' %}" class="checkout-btn">View Cart</a></div>
+    </footer>
+  </aside>
+
+  <script>
+    (function () {
+      const cartToggle = document.getElementById('cartToggle');
+      const cartPanel = document.getElementById('cart-panel');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      const cartClose = document.getElementById('cart-close');
+      const cartItemsEl = document.getElementById('cart-items');
+      const cartBadge = document.querySelector('.cart-badge');
+      const cartTotalAmount = document.getElementById('cart-total-amount');
+
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const mycartUrl = "{% url 'mycart' %}";
+      function save() { localStorage.setItem('cart', JSON.stringify(cart)); }
+      function fmt(n) { return '$' + n.toFixed(2); }
+      function openCart() { cartPanel.hidden = false; cartBackdrop.hidden = false; cartPanel.setAttribute('aria-hidden', 'false'); }
+      function closeCart() { cartPanel.hidden = true; cartBackdrop.hidden = true; cartPanel.setAttribute('aria-hidden', 'true'); }
+      function updateBadge() { if (cartBadge) cartBadge.textContent = cart.reduce((s, i) => s + i.qty, 0); }
+
+      function renderCart() {
+        cartItemsEl.innerHTML = '';
+        if (!cart.length) { cartItemsEl.innerHTML = '<p class="empty">Your cart is empty</p>'; cartTotalAmount.textContent = fmt(0); updateBadge(); return; }
+        cart.forEach((item, idx) => {
+          const row = document.createElement('div'); row.className = 'cart-item';
+          row.innerHTML = `
+          <img class="ci-thumb" src="${item.image || ''}" alt="${item.name}">
+          <div class="ci-details"><div class="ci-title">${item.name}</div><div class="ci-meta">Unit: ${fmt(item.price)}</div></div>
+          <div class="ci-qty"><button class="qty-minus" data-idx="${idx}">-</button><input data-idx="${idx}" type="number" min="1" value="${item.qty}"><button class="qty-plus" data-idx="${idx}">+</button></div>
+          <div class="ci-total">${fmt(item.price * item.qty)}</div>
+          <button class="ci-remove" data-idx="${idx}" aria-label="Remove">&times;</button>
+        `;
+          cartItemsEl.appendChild(row);
+        });
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0); cartTotalAmount.textContent = fmt(total); updateBadge();
+      }
+
+      function addItem(btn) {
+        const card = btn.closest('.pricing-card') || btn.closest('.offer-box') || btn.closest('[data-product]');
+        if (!card) return;
+        const name = (card.querySelector('h2') || card.querySelector('h3') || { textContent: 'Item' }).textContent.trim();
+        const priceText = (card.querySelector('h1') || card.querySelector('.price') || { textContent: '0' }).textContent;
+        const price = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
+        const image = card.dataset.image || (card.querySelector('img') && card.querySelector('img').src) || '';
+        const existing = cart.find(c => c.name === name && c.price === price);
+        if (existing) existing.qty += 1; else cart.push({ name, price, qty: 1, image });
+        save(); renderCart();
+        // go to full cart page after adding
+        window.location.href = mycartUrl;
+      }
+
+      document.addEventListener('click', function (e) {
+        if (e.target.matches('.cart-btn') || e.target.closest('.cart-btn')) { e.preventDefault(); addItem(e.target.closest('.cart-btn')); }
+        if (e.target === cartToggle || e.target.closest('#cartToggle')) { window.location.href = mycartUrl; }
+        if (e.target === cartClose || e.target === cartBackdrop) closeCart();
+        if (e.target.matches('.ci-remove')) { const idx = Number(e.target.dataset.idx); cart.splice(idx, 1); save(); renderCart(); }
+        if (e.target.matches('.qty-plus') || e.target.matches('.qty-minus')) { const idx = Number(e.target.dataset.idx); const it = cart[idx]; if (!it) return; if (e.target.matches('.qty-plus')) it.qty += 1; else it.qty = Math.max(1, it.qty - 1); save(); renderCart(); }
+      });
+
+      document.addEventListener('input', function (e) { if (e.target.matches('input[type="number"][data-idx]')) { const idx = Number(e.target.dataset.idx); const v = parseInt(e.target.value) || 1; if (!cart[idx]) return; cart[idx].qty = Math.max(1, v); save(); renderCart(); } });
+
+      renderCart();
+    })();
+  </script>
+
+
+</body>
+
+
+</html>

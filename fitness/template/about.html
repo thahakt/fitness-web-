@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+<section class="about-section">
+    <div class="about-head">
+        <h1>WHO AM I</h1>
+        <p>
+            Mauris vulputate elit sed laoreet dignissim. Sed sed justo 
+            a nisl commodo molestie. Proin lobortis velit a arcu viverra egestas.
+            Quisque blandit quam vel pellentesque posuere.
+        </p>
+        <br><br>
+
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br>
+            Suspendisse nec viverra metus, id placerat mauris. Etiam vel
+            lobortisante. Mauris eufermentum ipsum. Aliquam pellentesque eros,
+            quis ornare lectus. Nullam tristique nisi non ante laoreet, sit amet 
+            consequat sapiendictum. Nam elementum ultriciesfelis, a suscipit arcu ornare
+            in. Phasellus tempusaugue et sem laoreet porttitor. Nullam semperorci at massa bibendum,
+            eget congue est dictum.Praesent viverra accumsan porta.
+        </p>
+    </div>
+
+    <div class="about-img">
+        <img src="{% static 'images/About-me.webp' %}">
+    </div>
+
+
+</section>
+
+<section class="testimonials">
+  <h1 class="section-title">CUSTOMERS OPINION</h1>
+
+  <div class="testimonial-container">
+
+    <!-- 1 -->
+    <div class="testimonial-card">
+      <img src="{% static 'images/users.avif' %}" alt="Monica">
+      <h3>Monica</h3>
+      <p>"Fusce eu molestie ligula. Integer metus odio, dictum ut tincidunt eget,
+        tempor at sem."</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="testimonial-card">
+      <img src="{% static 'images/user3.avif' %}" alt="Diana">
+      <h3>Diana</h3>
+      <p>"Suspendisse vel dui non nulla dignissim congue. Maecenas vel consequat
+        mauris. Duis et urna est."</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="testimonial-card">
+      <img src="{% static 'images/trainer img 4.avif' %}" alt="Arthur">
+      <h3>Arthur</h3>
+      <p>"Curabitur scelerisque orci ac viverra aliquam. Suspendisse consequat risus
+        ut auctor ultrices. Etiam at fringilla."</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- # footer # -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Phone -->
+    <div class="footer-box">
+      <i class="fa-solid fa-phone footer-icon"></i>
+      <span>+91 43789456125</span>
+    </div>
+
+    <!-- Email -->
+    <div class="footer-box">
+      <i class="fa-regular fa-envelope footer-icon"></i>
+      <span>contact@trainerjohn.com</span>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="footer-social">
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-youtube"></i>
+      <i class="fa-brands fa-facebook-f"></i>
+    </div>
+
+  </div>
+</footer>
+
+
+
+{% endblock %}

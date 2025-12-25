@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{%block title%}
+Pricelist
+{% endblock %}
+
+{%block content%}
+
+
+
+
+<!-- Price List -->
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/price.css' %}">
+{% endblock %}
+<h3 class="price-h3">TRAINING PACKAGES</h3>
+<section class="pricing-section">
+  <div class="pricing-card" data-image="{% static 'images/personal.jpg' %}">
+    <h2>Single training</h2>
+    <h1>$150</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+    <button class="cart-btn">Add to Cart</button>
+  </div>
+
+  <div class="pricing-card active" data-image="{% static 'images/image.5.avif' %}">
+    <h2>Package of 8 workouts</h2>
+    <h1>$1100</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+    <button class="cart-btn">Add to Cart</button>
+  </div>
+
+  <div class="pricing-card" data-image="{% static 'images/image.7.jpg' %}">
+    <h2>Package of 12 workouts</h2>
+    <h1>$1500</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+    <button class="cart-btn">Add to Cart</button>
+  </div>
+</section>
+
+<h3 class="price-h3">DIETARY CONSULTATION</h3>
+<section class="pricing-section">
+  <div class="pricing-card" data-image="{% static 'images/food.jpg' %}">
+    <h2>Dietary consultation</h2>
+    <h1>$50</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+    <button class="cart-btn">Add to Cart</button>
+  </div>
+
+  <div class="pricing-card active" data-image="{% static 'images/online.webp' %}">
+    <h2>Monthly plan</h2>
+    <h1>$250</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+    <button class="cart-btn">Add to Cart</button>
+  </div>
+
+  <div class="pricing-card" data-image="{% static 'images/WHY.webp' %}">
+    <h2>3 month plan</h2>
+    <h1>$600</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+    <button class="cart-btn">Add to Cart</button>
+  </div>
+</section>
+
+
+{% endblock %}

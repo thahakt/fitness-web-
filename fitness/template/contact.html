@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+<section class="contact-section">
+  <div class="contact-head">
+    <h1>CONTACT</h1>
+    <p>If you are interested in training, write an e-mail<br>
+      and arrange the first, free meeting. On it you will tell <br>
+      about your needs, goals and expectations regarding potential cooperation.
+    </p>
+  </div>
+
+
+  <div class="contact-img">
+    <img src="{% static 'images/Conatct.webp' %}">
+  </div>
+</section>
+
+<!-- email -->
+
+<section class="contact-form-section">
+
+  <form class="contact-form" id="myForm">
+
+    <label>Full name:</label>
+    <input type="text" id="name" placeholder="Enter Name" required>
+
+    <label>Your e-mail:</label>
+    <input type="email" id="email" placeholder="address@email.com" required>
+
+    <label>Services:</label>
+    <select id="service" required>
+      <option value="">-- Select a service --</option>
+      <option>The first training is FREE</option>
+      <option>Personal training</option>
+      <option>Online collaboration</option>
+      <option>Dietary consultation</option>
+    </select>
+    
+      <label>Message:</label>
+      <textarea id="message" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    
+
+    <!-- Success message -->
+    <p class="success-msg" id="successMsg">✔ Your form has been submitted successfully!</p>
+
+
+  </form>
+</section>
+
+
+<!-- # java script messages code # -->
+
+<script>
+  const form = document.getElementById("myForm");
+  const successMsg = document.getElementById("successMsg");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let service = document.getElementById("service").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    if (name === "" || email === "" || service === "" || message === "") {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    //  YOUR Google Apps Script URL
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyiC4aktUiFrC7On_A0Z0m79VdKGENCno7ii0cA065c351ZTkAvuapDvT7rN03FuYepog/exec";
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        service: service,
+        message: message
+      })
+    })
+    .then(response => response.text())
+    .then(data => {
+      successMsg.style.display = "block";
+      form.reset();
+
+      setTimeout(() => {
+        successMsg.style.display = "none";
+      }, 4000);
+    })
+    .catch(error => {
+      alert("Error saving data.");
+      console.error(error);
+    });
+  });
+</script>
+
+
+<!-- <script>
+
+  const form = document.getElementById("myForm");
+  const successMsg = document.getElementById("successMsg");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); 
+
+   
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let service = document.getElementById("service").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    
+    if (name === "" || email === "" || service === "" || message === "") {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    
+    successMsg.style.display = "block";
+
+    
+    form.reset();
+
+    
+    setTimeout(() => {
+      successMsg.style.display = "none";
+    }, 4000);
+  });
+</script> -->
+
+
+
+<!-- # footer # -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Phone -->
+    <div class="footer-box">
+      <i class="fa-solid fa-phone footer-icon"></i>
+      <span>+91 43789456125</span>
+    </div>
+
+    <!-- Email -->
+    <div class="footer-box">
+      <i class="fa-regular fa-envelope footer-icon"></i>
+      <span>contact@trainerjohn.com</span>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="footer-social">
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-youtube"></i>
+      <i class="fa-brands fa-facebook-f"></i>
+    </div>
+
+  </div>
+</footer>
+
+
+
+
+
+
+
+{% endblock %}

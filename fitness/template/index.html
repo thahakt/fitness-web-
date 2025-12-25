@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="home-image">
+  <img src="{% static 'images/Home.webp' %}" alt="" width="100%">
+</div>
+
+<div class="head">
+  <h1>PERSONAL TRAINER</h1>
+  <p>Train hard Stay fit Live strong.</p>
+</div>
+
+<div class="button">
+  <a href="{% url 'contact' %}" class="contact-btn">
+    <button>FREE TRAINING</button>
+  </a>
+</div>
+<!-- cart icons -->
+
+
+<!-- Section 02 -->
+<section class="process-section">
+  <div class="process-container">
+
+    <div class="process-box">
+      <div class="process-icon"><i class="fa fa-search"></i></div>
+      <h3>Interview</h3>
+      <p>Aenean ac elit tortor. Curabitur dictum suscipit odio non blandit.</p>
+    </div>
+
+    <div class="process-box">
+      <div class="process-icon"><i class="fa fa-child"></i></div>
+      <h3>Training</h3>
+      <p>In dignissim, nisl in pulvinar vestibulum, tortor diam facilisis tellus.</p>
+    </div>
+
+    <div class="process-box">
+      <div class="process-icon"><i class="fa-solid fa-check-to-slot"></i></div>
+      <h3>Effect</h3>
+      <p>Nullam sodales urna molestie, euismod lectus tempus, vehicula urna.</p>
+    </div>
+
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<!-- Section 3 -->
+<div class="offer-container">
+
+  <div class="offer-box">
+    <img src="{% static 'images/Personal Training.webp' %}" alt="">
+    <p>Personal Training</p>
+    <a href="{% url 'personal_training' %}" class="offer-btn">View More</a>
+  </div>
+
+  <div class="offer-box">
+    <img src="{% static 'images/yoga.png' %}" alt="">
+    <p>Online Collaboration</p>
+    <a href="{% url 'online_collaboration' %}" class="offer-btn">View More</a>
+  </div>
+
+  <div class="offer-box">
+    <img src="{% static 'images/food.jpg' %}" alt="">
+    <p>Dietary Consultation</p>
+    <a href="{% url 'dietary_consultation' %}" class="offer-btn">View More</a>
+  </div>
+
+</div><br>
+
+<!-- Gallery -->
+<section class="gallery">
+  <h2>GALLERY</h2>
+
+  <div class="gallery-container">
+    <div class="image-box"><img src="{% static 'images/Conatct.webp' %}"></div>
+    <div class="image-box"><img src="{% static 'images/Gallery_2.webp' %}"></div>
+    <div class="image-box"><img src="{% static 'images/Gallery_3.webp' %}"></div>
+  </div>
+
+  <div class="gallery-containers">
+    <div class="image-boxs"><img src="{% static 'images/Gallery_4.webp' %}"></div>
+    <div class="image-boxs"><img src="{% static 'images/image.5.avif' %}"></div>
+    <div class="image-boxs"><img src="{% static 'images/image.7.jpg' %}"></div>
+  </div>
+</section><br>
+
+<!-- Price List -->
+<h3 class="price-h3">PRICE LIST</h3>
+<section class="pricing-section">
+  <div class="pricing-card">
+    <h2>Single training</h2>
+    <h1>$150</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+   
+  </div>
+
+  <div class="pricing-card active">
+    <h2>Package of 8 workouts</h2>
+    <h1>$1100</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+   
+  </div>
+
+  <div class="pricing-card">
+    <h2>Package of 12 workouts</h2>
+    <h1>$1500</h1>
+    <p>Fusce eu molestie ligula</p>
+    <p>Integer metus odio</p>
+    <p>Dictum ut tincidunt eget</p>
+  
+  </div>
+  
+</section>
+
+
+<!-- Signup -->
+<link rel="stylesheet" href="{% static 'fitness/css/succesful.css' %}">
+
+
+<section class="signup-section">
+  <div class="overlay"></div>
+
+  <div class="content">
+    <h2>Still hesitating?</h2>
+    <p>Sign up for the first training for FREE!</p>
+
+    <form method="POST" class="signup-form">
+      {% csrf_token %}
+
+      <!-- Display form errors at the top -->
+      {% if form.errors %}
+      <div class="errors">
+        Please correct the errors below:
+        {{ form.errors }}
+      </div>
+      {% endif %}
+
+      Manual rendering of each field
+
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}">Your e-mail:</label>
+        <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}"
+          placeholder="address@email.com" value="{{ form.email.value|default:'' }}" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.full_name.id_for_label }}">Full name:</label>
+        <input type="text" name="{{ form.full_name.name }}" id="{{ form.full_name.id_for_label }}"
+          placeholder="Enter Name" value="{{ form.full_name.value|default:'' }}" class="form-input" required>
+      </div>
+
+
+      <!-- Submit Button -->
+      <button type="button" class="submit-btn" onclick="window.location.href='/succesful/'">
+        SIGN UP FOR A TRAINING
+      </button>
+
+
+      <!-- <button type="submit" class="submit-btn">SIGN UP FOR A TRAINING</button> -->
+
+
+
+
+
+    </form>
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="footers">
+  <div class="footers-containers">
+
+    <div class="footers-boxs">
+      <i class="fa-solid fa-phone footer-icon"></i>
+      <span>+91 43789456125</span>
+    </div>
+
+    <div class="footers-boxs">
+      <i class="fa-regular fa-envelope footer-icon"></i>
+      <span>contact@trainerjohn.com</span>
+    </div>
+
+    <div class="footers-socials">
+      <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.youtube.com/watch?v=8Y2WGSi4wcE"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+
+  </div>
+</footer>
+
+{% endblock %}
